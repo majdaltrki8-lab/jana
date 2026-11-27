@@ -65,6 +65,12 @@ jobs:
             npx cap add android
           fi
 
+      - name: Generate Android App Icons
+        run: |
+          if [ -f assets/icon.png ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#2e1065' --splashBackgroundColor '#3b0764' --splashBackgroundColorDark '#2e1065'
+          fi
+
       - name: Sync Android Project
         run: |
           npx cap sync android
